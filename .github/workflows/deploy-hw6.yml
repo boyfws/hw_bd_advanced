@@ -22,11 +22,12 @@ jobs:
           printf '%s\n' "$SSH_PRIVATE" > ~/.ssh/id_key
           chmod 600 ~/.ssh/id_key
 
+      
       - name: Load and verify Cloudberry data
         run: |
-          ssh -i ~/.ssh/id_key \
+          sed 's/\r$//' hw_6/deploy.sh | ssh -i ~/.ssh/id_key \
             -o StrictHostKeyChecking=accept-new \
             -o BatchMode=yes \
             -o ConnectTimeout=10 \
             team14@171.22.73.82 \
-            'bash -se' < hw_6/deploy.sh
+            'bash -se'
